@@ -761,3 +761,9 @@ img{border-radius:0}
 /* Home Urbanape panel: show the full 16:9 frame, no crop */
 .panel-media.panel-media--frame{aspect-ratio:16/9}
 @media (min-width:960px){.panel-media.panel-media--frame{aspect-ratio:16/9;align-self:center;margin:0 0 0 clamp(24px,4vw,64px)}}
+/* Gallery: keep every slide's caption and title clear of the section's bottom edge */
+.hscroll.pinned .hscroll-pin{padding-bottom:clamp(40px,6vh,72px);box-sizing:border-box}
+.hscroll.pinned .hscroll-head{margin-bottom:clamp(24px,4vh,48px)}
+@media (min-width:900px){.hscroll.pinned .slide{flex-basis:min(56vw,calc((100vh - 420px) * 16 / 9))}}
+.slide .meta{margin-top:16px}
+.slide h3{margin-top:10px;line-height:1.25}
