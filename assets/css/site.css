@@ -769,3 +769,5 @@ img{border-radius:0}
 .slide h3{margin-top:10px;line-height:1.25}
 /* Urbanape stills: full landscape frame (16:9), as on urbanape.world */
 .stills img,.stills .still img{height:auto;aspect-ratio:16/9;object-fit:cover}
+/* Balanced heading lines: no single orphan word on the last line */
+.h1,.h2,.display,.cta h2{text-wrap:balance}
