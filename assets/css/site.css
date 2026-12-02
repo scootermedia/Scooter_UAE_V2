@@ -767,3 +767,5 @@ img{border-radius:0}
 @media (min-width:900px){.hscroll.pinned .slide{flex-basis:min(56vw,calc((100vh - 420px) * 16 / 9))}}
 .slide .meta{margin-top:16px}
 .slide h3{margin-top:10px;line-height:1.25}
+/* Urbanape stills: full landscape frame (16:9), as on urbanape.world */
+.stills img,.stills .still img{height:auto;aspect-ratio:16/9;object-fit:cover}
