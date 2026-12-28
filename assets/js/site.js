@@ -128,9 +128,7 @@
         'Project: ' + (f.get('type') || ''),
         'Name: ' + (f.get('name') || ''),
         'Company: ' + (f.get('company') || ''),
-        'Email: ' + (f.get('email') || ''),
-        'Phone: ' + (f.get('phone') || ''),
-        'Budget range (private): ' + (f.get('budget') || ''),
+        'WhatsApp / Phone: ' + (f.get('phone') || ''),
         '',
         (f.get('brief') || '')
       ];

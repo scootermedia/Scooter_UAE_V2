@@ -37,22 +37,14 @@
 .ct-routes .k{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted-2);flex:0 0 96px}
 .ct-routes .v{font-size:clamp(18px,1.7vw,24px);font-weight:500;letter-spacing:-.02em;flex:1 1 auto;overflow-wrap:anywhere}
 .ct-routes .go{font-size:20px;line-height:1}
-.ct-panel{background:var(--ink);color:#fff;padding:clamp(36px,4vw,56px) var(--gutter)}
-.ct-panel .form{border:0;padding:0;max-width:640px;margin:0 auto;flex:none}
-.ct-panel .form h2{color:#fff;font-weight:300;font-size:clamp(26px,2.4vw,34px);letter-spacing:-.03em;margin-bottom:20px}.ct-panel .chips{margin-bottom:22px}.ct-panel .form-actions{margin-top:22px}
-.ct-panel .lb{color:#fff}
-.ct-panel .lb span{color:rgba(255,255,255,.6)!important}
-.ct-panel .in{background:transparent;color:#fff;border-color:rgba(255,255,255,.28)}
-.ct-panel .in::placeholder{color:rgba(255,255,255,.45)}
-.ct-panel .in:focus{border-color:#fff;outline:2px solid #7FC4CF;outline-offset:1px}
-.ct-panel .chips label{color:#fff;border-color:rgba(255,255,255,.35)}
-.ct-panel .chips input:checked+label{background:#fff;border-color:#fff;color:var(--ink)}
-.ct-panel .chips input:focus-visible+label{outline-color:#7FC4CF}
+.ct-panel{padding:clamp(8px,2vw,24px) var(--gutter) clamp(48px,6vw,88px)}
+.ct-panel .form{border:0;padding:0;max-width:640px;margin:0;flex:none}
+.ct-panel .form h2{font-weight:300;font-size:clamp(26px,2.4vw,34px);letter-spacing:-.03em;margin-bottom:20px}
+.ct-panel .chips{margin-bottom:22px}
+.ct-panel .form-actions{margin-top:22px}
+.ct-panel .btn-2{cursor:pointer;font-family:inherit}
 .ct-row{display:grid;grid-template-columns:1fr;gap:18px;margin-top:18px}
 .ct-row:first-of-type{margin-top:0}
-.ct-panel .btn-2{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.6);box-shadow:none;cursor:pointer;font-family:inherit}
-.ct-panel .btn-2:hover{border-color:#fff}
-.ct-panel .form-note{color:rgba(255,255,255,.6)}
 .ct-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0;border-top:1px solid var(--ink);margin:0;padding:0;list-style:none}
 .ct-cards li{padding:28px 24px 28px 0;border-bottom:1px solid var(--line)}
 .ct-cards h3{font-size:22px;font-weight:700;letter-spacing:-.02em;margin:0}
@@ -66,9 +58,9 @@
 @media (max-width:480px){.ct-routes .k{flex-basis:72px}.ct-routes .v{font-size:17px;white-space:nowrap}}
 @media (min-width:640px){.ct-row.c3{grid-template-columns:repeat(3,minmax(0,1fr))}.ct-row.c2{grid-template-columns:repeat(2,minmax(0,1fr))}.ct-steps{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (min-width:1000px){
-.ct-top{grid-template-columns:minmax(0,5fr) minmax(0,6fr);min-height:calc(100vh - 77px)}
+.ct-top{grid-template-columns:minmax(0,5fr) minmax(0,6fr);min-height:calc(100vh - 77px);border-bottom:1px solid var(--line)}
 .ct-intro{padding-left:max(var(--gutter),calc((100vw - var(--wrap))/2 + var(--gutter)));padding-right:clamp(32px,4vw,72px);display:flex;flex-direction:column;justify-content:center}
-.ct-panel{padding-left:clamp(32px,4vw,72px);padding-right:max(var(--gutter),calc((100vw - var(--wrap))/2 + var(--gutter)));display:flex;flex-direction:column;justify-content:center}
+.ct-panel{padding-top:clamp(40px,6vw,88px);padding-left:clamp(32px,4vw,72px);padding-right:max(var(--gutter),calc((100vw - var(--wrap))/2 + var(--gutter)));display:flex;flex-direction:column;justify-content:center;border-left:1px solid var(--line)}
 .ct-panel .form{margin:0;max-width:none}
 }
 </style>
@@ -101,14 +93,10 @@
 <fieldset class="chips"><legend class="lb">What are we making?</legend><input type="radio" name="type" id="t-original" value="Original content for brands" checked><label for="t-original">Original content for brands</label><input type="radio" name="type" id="t-real-estate" value="Real estate content"><label for="t-real-estate">Real estate content</label><input type="radio" name="type" id="t-other" value="Production and post-production"><label for="t-other">Production and post-production</label></fieldset>
 <div class="ct-row c3">
 <div><label class="lb" for="c-name">Name</label><input id="c-name" name="name" class="in" type="text" autocomplete="name" required></div>
-<div><label class="lb" for="c-mail">Email</label><input id="c-mail" name="email" class="in" type="email" autocomplete="email" required></div>
+<div><label class="lb" for="c-ph">WhatsApp / Phone</label><input id="c-ph" name="phone" class="in" type="tel" autocomplete="tel"></div>
 <div><label class="lb" for="c-co">Company</label><input id="c-co" name="company" class="in" type="text" autocomplete="organization"></div>
 </div>
-<div class="ct-row c2">
-<div><label class="lb" for="c-ph">Phone / WhatsApp</label><input id="c-ph" name="phone" class="in" type="tel" autocomplete="tel"></div>
-<div><label class="lb" for="c-budget">Budget range <span style="font-weight:400">(private)</span></label><input id="c-budget" name="budget" class="in" type="text" placeholder="A range you have in mind, if any"></div>
-</div>
-<div class="ct-row"><div><label class="lb" for="c-msg">Brief</label><textarea id="c-msg" name="brief" class="in" rows="3" placeholder="The listing or idea, dates, languages, where it will be published"></textarea></div></div>
+<div class="ct-row"><div><label class="lb" for="c-msg">Brief</label><textarea id="c-msg" name="brief" class="in" rows="5" placeholder="The listing or idea, dates, languages, where it will be published"></textarea></div></div>
 <div class="form-actions">
 <button type="submit" class="btn">Send on WhatsApp</button>
 <button type="button" class="btn-2" data-act="email">Send by email</button>
@@ -146,6 +134,6 @@
 <div class="ftr-bottom"><span>© 2026 Scooter Media Collective FZCO</span><span>Dubai · India</span></div>
 </div>
 </footer>
-<script src="/assets/js/site.js?v=20261202c" defer></script>
+<script src="/assets/js/site.js?v=20261228b" defer></script>
 </body>
 </html>
