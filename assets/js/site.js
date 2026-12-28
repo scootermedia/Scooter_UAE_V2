@@ -245,7 +245,8 @@
     var words = el.querySelectorAll('.sw');
     var light = function () {
       var r = el.getBoundingClientRect(), vh = window.innerHeight;
-      var p = Math.min(1, Math.max(0, (vh * 0.85 - r.top) / (r.height + vh * 0.35)));
+      // Starts as the text enters the screen and is fully lit once all of it is comfortably in view
+      var p = Math.min(1, Math.max(0, (vh * 0.95 - r.top) / (r.height + vh * 0.15)));
       var n = Math.round(p * words.length);
       words.forEach(function (w, i) { w.classList.toggle('on', i < n); });
     };
