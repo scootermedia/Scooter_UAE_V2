@@ -28,22 +28,12 @@
 /* Contact page layout (page-specific) */
 .visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .ct-wrap{padding-top:clamp(20px,3vw,40px);padding-bottom:clamp(40px,5vw,72px)}
-.ct-card{position:relative;overflow:hidden;background:var(--teal);color:#fff;border-radius:28px;padding:clamp(48px,8vw,112px) clamp(20px,5vw,72px);text-align:center;display:block;border:0}
-.ct-card::before,.ct-card::after{content:"";position:absolute;border-radius:50%;pointer-events:none}
-.ct-card::before{width:clamp(180px,22vw,340px);aspect-ratio:1;right:-6%;top:-18%;background:rgba(255,255,255,.08)}
-.ct-card::after{width:clamp(220px,28vw,440px);aspect-ratio:1;left:-9%;bottom:-32%;background:rgba(0,0,0,.14)}
-.ct-card>*{position:relative;z-index:1}
+.ct-card{background:var(--teal);color:#fff;border-radius:28px;padding:clamp(48px,8vw,112px) clamp(20px,5vw,72px);text-align:center;display:block;border:0}
 .ct-card h1{margin:0;font-size:clamp(38px,6vw,84px);font-weight:800;letter-spacing:-.045em;line-height:1;color:#fff}
 .ct-sub{margin:20px auto 0;max-width:560px;font-size:clamp(17px,1.6vw,21px);line-height:1.5;color:rgba(255,255,255,.82)}
 .ct-in{display:block;width:100%;max-width:760px;margin:clamp(28px,4vw,44px) auto 0;padding:20px 28px;border:0;border-radius:999px;background:#fff;color:var(--ink);font:inherit;font-size:18px;min-height:64px}
 .ct-in::placeholder{color:#777}
 .ct-in:focus{outline:3px solid rgba(255,255,255,.55);outline-offset:3px}
-.ct-chips{border:0;margin:22px auto 0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:10px;max-width:760px}
-.ct-chips input{position:absolute;opacity:0;pointer-events:none}
-.ct-chips label{display:inline-flex;align-items:center;min-height:44px;padding:10px 20px;border:1.5px solid rgba(255,255,255,.45);border-radius:999px;font-size:15px;font-weight:500;color:#fff;cursor:pointer;transition:background .2s ease,color .2s ease,border-color .2s ease}
-.ct-chips label:hover{border-color:#fff}
-.ct-chips input:checked+label{background:#fff;border-color:#fff;color:var(--teal)}
-.ct-chips input:focus-visible+label{outline:3px solid rgba(255,255,255,.55);outline-offset:3px}
 .ct-send{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:clamp(26px,3.4vw,38px)}
 .ct-btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:16px 32px;border-radius:999px;font:inherit;font-size:16px;font-weight:600;cursor:pointer;transition:background .2s ease,color .2s ease,border-color .2s ease}
 .ct-wa{background:var(--ink);color:#fff;border:1.5px solid var(--ink)}
@@ -86,7 +76,6 @@
 <h1>Tell us what you’re making.</h1>
 <p class="ct-sub">A line or two is enough. We’ll come back with ideas.</p>
 <input id="c-msg" name="brief" class="ct-in" type="text" required autocomplete="off" aria-label="Your brief" placeholder="e.g. A launch film for a new tower in Dubai Marina">
-<fieldset class="ct-chips"><legend class="visually-hidden">What are we making?</legend><input type="radio" name="type" id="t-original" value="Original content for brands" checked><label for="t-original">Original content for brands</label><input type="radio" name="type" id="t-real-estate" value="Real estate content"><label for="t-real-estate">Real estate content</label><input type="radio" name="type" id="t-other" value="Production and post-production"><label for="t-other">Production and post-production</label></fieldset>
 <div class="ct-send">
 <button type="submit" class="ct-btn ct-wa">Send on WhatsApp</button>
 <button type="button" class="ct-btn ct-em" data-act="email">Send by email</button>
@@ -123,6 +112,6 @@
 <div class="ftr-bottom"><span>© 2026 Scooter Media Collective FZCO</span><span>Dubai · India</span></div>
 </div>
 </footer>
-<script src="/assets/js/site.js?v=20261231a" defer></script>
+<script src="/assets/js/site.js?v=20261231b" defer></script>
 </body>
 </html>
