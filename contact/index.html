@@ -26,25 +26,34 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://scootermedia.ae/"}, {"@type": "ListItem", "position": 2, "name": "Contact", "item": "https://scootermedia.ae/contact/"}]}</script>
 <style>
 /* Contact page layout (page-specific) */
-.ct-top{display:grid;grid-template-columns:1fr}
-.ct-intro{padding:clamp(40px,6vw,88px) var(--gutter) clamp(40px,5vw,64px)}
-.ct-intro .h1{font-size:clamp(40px,4.8vw,72px);max-width:none}
-.ct-intro .lead{margin-top:20px;max-width:440px}
-.ct-routes{list-style:none;margin:clamp(32px,4vw,56px) 0 0;padding:0;border-top:1px solid var(--ink)}
-.ct-routes li{border-bottom:1px solid var(--line)}
-.ct-routes a{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:22px 0;color:var(--ink);text-decoration:none;transition:color .2s ease}
-.ct-routes a:hover{color:var(--teal)}
-.ct-routes .k{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted-2);flex:0 0 96px}
-.ct-routes .v{font-size:clamp(18px,1.7vw,24px);font-weight:500;letter-spacing:-.02em;flex:1 1 auto;overflow-wrap:anywhere}
-.ct-routes .go{font-size:20px;line-height:1}
-.ct-panel{padding:clamp(8px,2vw,24px) var(--gutter) clamp(48px,6vw,88px)}
-.ct-panel .form{border:0;padding:0;max-width:640px;margin:0;flex:none}
-.ct-panel .form h2{font-weight:300;font-size:clamp(26px,2.4vw,34px);letter-spacing:-.03em;margin-bottom:20px}
-.ct-panel .chips{margin-bottom:22px}
-.ct-panel .form-actions{margin-top:22px}
-.ct-panel .btn-2{cursor:pointer;font-family:inherit}
-.ct-row{display:grid;grid-template-columns:1fr;gap:18px;margin-top:18px}
-.ct-row:first-of-type{margin-top:0}
+.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.ct-wrap{padding-top:clamp(20px,3vw,40px);padding-bottom:clamp(40px,5vw,72px)}
+.ct-card{position:relative;overflow:hidden;background:var(--teal);color:#fff;border-radius:28px;padding:clamp(48px,8vw,112px) clamp(20px,5vw,72px);text-align:center;display:block;border:0}
+.ct-card::before,.ct-card::after{content:"";position:absolute;border-radius:50%;pointer-events:none}
+.ct-card::before{width:clamp(180px,22vw,340px);aspect-ratio:1;right:-6%;top:-18%;background:rgba(255,255,255,.08)}
+.ct-card::after{width:clamp(220px,28vw,440px);aspect-ratio:1;left:-9%;bottom:-32%;background:rgba(0,0,0,.14)}
+.ct-card>*{position:relative;z-index:1}
+.ct-card h1{margin:0;font-size:clamp(38px,6vw,84px);font-weight:800;letter-spacing:-.045em;line-height:1;color:#fff}
+.ct-sub{margin:20px auto 0;max-width:560px;font-size:clamp(17px,1.6vw,21px);line-height:1.5;color:rgba(255,255,255,.82)}
+.ct-in{display:block;width:100%;max-width:760px;margin:clamp(28px,4vw,44px) auto 0;padding:20px 28px;border:0;border-radius:999px;background:#fff;color:var(--ink);font:inherit;font-size:18px;min-height:64px}
+.ct-in::placeholder{color:#777}
+.ct-in:focus{outline:3px solid rgba(255,255,255,.55);outline-offset:3px}
+.ct-chips{border:0;margin:22px auto 0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:10px;max-width:760px}
+.ct-chips input{position:absolute;opacity:0;pointer-events:none}
+.ct-chips label{display:inline-flex;align-items:center;min-height:44px;padding:10px 20px;border:1.5px solid rgba(255,255,255,.45);border-radius:999px;font-size:15px;font-weight:500;color:#fff;cursor:pointer;transition:background .2s ease,color .2s ease,border-color .2s ease}
+.ct-chips label:hover{border-color:#fff}
+.ct-chips input:checked+label{background:#fff;border-color:#fff;color:var(--teal)}
+.ct-chips input:focus-visible+label{outline:3px solid rgba(255,255,255,.55);outline-offset:3px}
+.ct-send{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:clamp(26px,3.4vw,38px)}
+.ct-btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:16px 32px;border-radius:999px;font:inherit;font-size:16px;font-weight:600;cursor:pointer;transition:background .2s ease,color .2s ease,border-color .2s ease}
+.ct-wa{background:var(--ink);color:#fff;border:1.5px solid var(--ink)}
+.ct-wa:hover{background:#000}
+.ct-em{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.6)}
+.ct-em:hover{background:#fff;color:var(--teal);border-color:#fff}
+.ct-direct{margin:22px 0 0;text-align:center;font-size:15px;color:var(--body)}
+.ct-direct a{color:var(--ink);font-weight:600}
+@media (max-width:560px){.ct-card{border-radius:20px}.ct-btn{width:100%}.ct-in{font-size:16px;padding:18px 22px}}
+
 .ct-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0;border-top:1px solid var(--ink);margin:0;padding:0;list-style:none}
 .ct-cards li{padding:28px 24px 28px 0;border-bottom:1px solid var(--line)}
 .ct-cards h3{font-size:22px;font-weight:700;letter-spacing:-.02em;margin:0}
@@ -55,14 +64,8 @@
 .ct-steps li::before{content:"0" counter(s);font-size:14px;font-weight:600;color:#7FC4CF}
 .ct-steps h3{margin:12px 0 0;font-size:22px;font-weight:700;letter-spacing:-.02em;color:#fff}
 .ct-steps p{margin:8px 0 0;font-size:15px;line-height:1.55;color:rgba(255,255,255,.72)}
-@media (max-width:480px){.ct-routes .k{flex-basis:72px}.ct-routes .v{font-size:17px;white-space:nowrap}}
-@media (min-width:640px){.ct-row.c3{grid-template-columns:repeat(3,minmax(0,1fr))}.ct-row.c2{grid-template-columns:repeat(2,minmax(0,1fr))}.ct-steps{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media (min-width:1000px){
-.ct-top{grid-template-columns:minmax(0,5fr) minmax(0,6fr);min-height:calc(100vh - 77px);border-bottom:1px solid var(--line)}
-.ct-intro{padding-left:max(var(--gutter),calc((100vw - var(--wrap))/2 + var(--gutter)));padding-right:clamp(32px,4vw,72px);display:flex;flex-direction:column;justify-content:center}
-.ct-panel{padding-top:clamp(40px,6vw,88px);padding-left:clamp(32px,4vw,72px);padding-right:max(var(--gutter),calc((100vw - var(--wrap))/2 + var(--gutter)));display:flex;flex-direction:column;justify-content:center;border-left:1px solid var(--line)}
-.ct-panel .form{margin:0;max-width:none}
-}
+@media (min-width:640px){.ct-steps{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
 </style>
 </head>
 <body>
@@ -78,32 +81,18 @@
 </div>
 </header>
 <main id="main">
-<section class="ct-top" aria-label="Contact">
-<div class="ct-intro">
-<h1 class="h1 rv">Tell us what you’re making.</h1>
-<p class="lead rv">We’ll come back with ideas. Send a full brief with the form, or reach us directly.</p>
-<ul class="ct-routes rv">
-<li><a href="https://wa.me/971585752997" rel="noopener"><span class="k">WhatsApp</span><span class="v">+971 58 575 2997</span><span class="go" aria-hidden="true">→</span></a></li>
-<li><a href="mailto:hello@scootermedia.co"><span class="k">Email</span><span class="v">hello@scootermedia.co</span><span class="go" aria-hidden="true">→</span></a></li>
-</ul>
+<section class="wrap ct-wrap" aria-label="Contact">
+<form class="ct-card rv" id="brief" action="mailto:hello@scootermedia.co" method="post" enctype="text/plain">
+<h1>Tell us what you’re making.</h1>
+<p class="ct-sub">A line or two is enough. We’ll come back with ideas.</p>
+<input id="c-msg" name="brief" class="ct-in" type="text" required autocomplete="off" aria-label="Your brief" placeholder="e.g. A launch film for a new tower in Dubai Marina">
+<fieldset class="ct-chips"><legend class="visually-hidden">What are we making?</legend><input type="radio" name="type" id="t-original" value="Original content for brands" checked><label for="t-original">Original content for brands</label><input type="radio" name="type" id="t-real-estate" value="Real estate content"><label for="t-real-estate">Real estate content</label><input type="radio" name="type" id="t-other" value="Production and post-production"><label for="t-other">Production and post-production</label></fieldset>
+<div class="ct-send">
+<button type="submit" class="ct-btn ct-wa">Send on WhatsApp</button>
+<button type="button" class="ct-btn ct-em" data-act="email">Send by email</button>
 </div>
-<div class="ct-panel">
-<form class="form rv" id="brief" action="mailto:hello@scootermedia.co" method="post" enctype="text/plain">
-<h2>Send a brief</h2>
-<fieldset class="chips"><legend class="lb">What are we making?</legend><input type="radio" name="type" id="t-original" value="Original content for brands" checked><label for="t-original">Original content for brands</label><input type="radio" name="type" id="t-real-estate" value="Real estate content"><label for="t-real-estate">Real estate content</label><input type="radio" name="type" id="t-other" value="Production and post-production"><label for="t-other">Production and post-production</label></fieldset>
-<div class="ct-row c3">
-<div><label class="lb" for="c-name">Name</label><input id="c-name" name="name" class="in" type="text" autocomplete="name" required></div>
-<div><label class="lb" for="c-ph">WhatsApp / Phone</label><input id="c-ph" name="phone" class="in" type="tel" autocomplete="tel"></div>
-<div><label class="lb" for="c-co">Company</label><input id="c-co" name="company" class="in" type="text" autocomplete="organization"></div>
-</div>
-<div class="ct-row"><div><label class="lb" for="c-msg">Brief</label><textarea id="c-msg" name="brief" class="in" rows="5" placeholder="The listing or idea, dates, languages, where it will be published"></textarea></div></div>
-<div class="form-actions">
-<button type="submit" class="btn">Send on WhatsApp</button>
-<button type="button" class="btn-2" data-act="email">Send by email</button>
-</div>
-<p class="form-note" style="margin-top:14px">Your brief is put together for you and opens in WhatsApp or your email app, ready to send.</p>
 </form>
-</div>
+<p class="ct-direct rv">Or reach us directly: <a href="https://wa.me/971585752997" rel="noopener">WhatsApp +971 58 575 2997</a> · <a href="mailto:hello@scootermedia.co">hello@scootermedia.co</a></p>
 </section>
 <section class="wrap sec" aria-labelledby="where-h">
 <div class="shead rv"><h2 class="h2" id="where-h">Where we are.</h2></div>
@@ -134,6 +123,6 @@
 <div class="ftr-bottom"><span>© 2026 Scooter Media Collective FZCO</span><span>Dubai · India</span></div>
 </div>
 </footer>
-<script src="/assets/js/site.js?v=20261228b" defer></script>
+<script src="/assets/js/site.js?v=20261231a" defer></script>
 </body>
 </html>

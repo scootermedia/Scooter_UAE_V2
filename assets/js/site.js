@@ -123,15 +123,13 @@
     if (want && map[want]) { var r = document.getElementById(map[want]); if (r) r.checked = true; }
     var build = function () {
       var f = new FormData(form);
-      var lines = [
-        'New brief via scootermedia.ae',
-        'Project: ' + (f.get('type') || ''),
-        'Name: ' + (f.get('name') || ''),
-        'Company: ' + (f.get('company') || ''),
-        'WhatsApp / Phone: ' + (f.get('phone') || ''),
-        '',
-        (f.get('brief') || '')
-      ];
+      var lines = ['New brief via scootermedia.ae', 'Project: ' + (f.get('type') || '')];
+      // Only the fields the form actually has (and that were filled in) go into the message
+      [['Name', 'name'], ['Company', 'company'], ['WhatsApp / Phone', 'phone']].forEach(function (p) {
+        var v = (f.get(p[1]) || '').trim();
+        if (v) lines.push(p[0] + ': ' + v);
+      });
+      lines.push('', (f.get('brief') || ''));
       return lines.join('\n');
     };
     form.addEventListener('submit', function (e) {
@@ -143,7 +141,7 @@
     if (mail) mail.addEventListener('click', function () {
       if (!form.reportValidity()) return;
       var f = new FormData(form);
-      window.location.href = 'mailto:hello@scootermedia.co?subject=' + encodeURIComponent('Brief: ' + (f.get('type') || 'Project') + ' — ' + (f.get('company') || f.get('name') || '')) + '&body=' + encodeURIComponent(build());
+      window.location.href = 'mailto:hello@scootermedia.co?subject=' + encodeURIComponent('Brief: ' + (f.get('type') || 'Project') + ((f.get('company') || f.get('name')) ? ' — ' + (f.get('company') || f.get('name')) : '')) + '&body=' + encodeURIComponent(build());
     });
   }
   // Click-to-play YouTube tiles (Work, Originals): load the player only when asked
