@@ -161,12 +161,22 @@
   document.querySelectorAll('.reel-play').forEach(function (b) {
     b.addEventListener('click', function () {
       var v = b.parentNode.querySelector('video');
-      reels.forEach(function (o) { if (o !== v) o.pause(); });
-      v.controls = true; b.hidden = true; v.play(); v.focus();
+      if (v.paused || v.ended) { reels.forEach(function (o) { if (o !== v) o.pause(); }); v.play(); }
+      else v.pause();
     });
   });
+  // Play icon shows only while paused; the whole frame is the play/pause target
+  var reelState = function (v) {
+    var b = v.parentNode.querySelector('.reel-play'); if (!b) return;
+    var on = !v.paused && !v.ended, i = b.querySelector('svg');
+    if (i) i.style.visibility = on ? 'hidden' : '';
+    b.style.background = on ? 'none' : '';
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+  };
   reels.forEach(function (v) {
-    v.addEventListener('play', function () { reels.forEach(function (o) { if (o !== v) o.pause(); }); });
+    v.addEventListener('play', function () { reels.forEach(function (o) { if (o !== v) o.pause(); }); reelState(v); });
+    v.addEventListener('pause', function () { reelState(v); });
+    v.addEventListener('ended', function () { reelState(v); });
   });
   // Count-up numbers (About stats): run once when scrolled into view
   var counters = document.querySelectorAll('.countup[data-to]');
