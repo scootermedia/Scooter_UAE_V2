@@ -774,3 +774,6 @@ img{border-radius:0}
 /* Hide the page scrollbar on the right; the page still scrolls normally */
 html{scrollbar-width:none;-ms-overflow-style:none}
 html::-webkit-scrollbar,body::-webkit-scrollbar{width:0;height:0;display:none}
+
+/* Tighter vertical rhythm between sections (Jan 2027) */
+.sec{padding-top:clamp(56px,6vw,88px);padding-bottom:clamp(56px,6vw,88px)}
